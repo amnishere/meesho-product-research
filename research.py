@@ -1,17 +1,15 @@
 
 from datetime import datetime, timezone
 import json
+from pathlib import Path
 
 def create_product_record():
-    product = {
+    return {
         "product_id": "sample_001",
         "catalog_name": "Unique Bathroom Shelves",
         "category": "Bathroom Storage",
         "material": "Plastic",
         "installation": "Wall Mount",
-        "shape": "Rectangle",
-        "quantity": "Pack Of 1",
-        "dispatch": "1 Day",
         "price_inr": None,
         "rating": None,
         "review_count": None,
@@ -24,10 +22,17 @@ def create_product_record():
         "data_status": "PARTIAL - awaiting verification"
     }
 
-    return product
-
-
 if __name__ == "__main__":
     record = create_product_record()
-    print(json.dumps(record, indent=4))
-  
+
+    output_dir = Path("data")
+    output_dir.mkdir(exist_ok=True)
+
+    output_file = output_dir / "research_results.json"
+    output_file.write_text(
+        json.dumps([record], indent=4),
+        encoding="utf-8"
+    )
+
+    print(f"Research saved to {output_file}")
+    
